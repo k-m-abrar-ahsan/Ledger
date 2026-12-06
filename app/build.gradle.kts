@@ -26,6 +26,10 @@ android {
     }
 
     signingConfigs {
+        // CI restores the shared debug key to a file and points here, so its APKs update local debug installs.
+        System.getenv("LEDGER_DEBUG_KEYSTORE")?.takeIf { it.isNotBlank() }?.let { path ->
+            getByName("debug") { storeFile = file(path) }
+        }
         // The release key is kept outside the project. Losing it means existing installs can't be updated.
         localProperties.getProperty("release.storeFile")?.let { path ->
             create("release") {
