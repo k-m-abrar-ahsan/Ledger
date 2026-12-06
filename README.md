@@ -2,6 +2,13 @@
 
 A private Android app that turns bank SMS messages into income and spending totals. All data stays on the device. It is built for sideloading, not Google Play (see spec section 11).
 
+## Download
+
+Latest debug APK, rebuilt on every push to `main`:
+https://github.com/k-m-abrar-ahsan/Ledger/releases/download/latest/Ledger-debug.apk
+
+CI signs it with the same debug key as local builds (repo secret `DEBUG_KEYSTORE_BASE64`, the base64 of `~/.android/debug.keystore`), so it installs over an existing debug build without losing data.
+
 ## Status
 
 | Milestone | State |
