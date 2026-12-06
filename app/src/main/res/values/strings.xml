@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Ledger</string>
+
+    <!-- Navigation -->
+    <string name="nav_overview">Overview</string>
+    <string name="nav_banks">Banks</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Common actions -->
+    <string name="action_continue">Continue</string>
+    <string name="action_back">Back</string>
+    <string name="action_save">Save</string>
+    <string name="action_finish">Finish</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_apply">Apply</string>
+
+    <!-- Privacy statement (onboarding and settings) -->
+    <string name="privacy_title">Your money data stays on this phone</string>
+    <string name="privacy_read_title">What the app reads</string>
+    <string name="privacy_read_body">Only SMS from the bank senders you tick. Messages from anyone else are skipped and never stored.</string>
+    <string name="privacy_store_title">What is stored</string>
+    <string name="privacy_store_body">Transactions taken from those messages, in a database on this phone. One-time codes (OTPs) and promotions are thrown away. There is no account, no cloud sync and no bank login.</string>
+    <string name="privacy_send_title">What leaves the phone</string>
+    <string name="privacy_send_body">Only a cleaned-up merchant name, and only if you turn on online merchant lookup, so the merchant can be categorised. Amounts, balances, account numbers and message text never leave the device.</string>
+    <string name="privacy_no_tracking">No ads, analytics or crash reporters. The database is excluded from Android cloud backup.</string>
+
+    <!-- Permissions -->
+    <string name="perm_title">Permissions</string>
+    <string name="perm_intro">Each permission is optional. Without SMS access you can still add banks and enter transactions by hand.</string>
+    <string name="perm_sms_title">Read and receive SMS</string>
+    <string name="perm_sms_body">To import past messages from the banks you choose, and to catch new ones as they arrive.</string>
+    <string name="perm_notif_title">Notifications</string>
+    <string name="perm_notif_body">For subscription renewal reminders and items that need your review.</string>
+    <string name="perm_internet_title">Internet</string>
+    <string name="perm_internet_body">Used only for optional merchant lookup, which you control in Settings. Granted automatically by Android.</string>
+    <string name="perm_allow">Allow</string>
+    <string name="perm_allowed">Allowed</string>
+    <string name="perm_denied_hint">Not allowed. You can change this later in Android settings.</string>
+
+    <!-- Bank selection -->
+    <string name="picker_title">Choose your banks</string>
+    <string name="picker_subtitle">Tick the senders that are your banks or mobile wallets. Only these will ever be read.</string>
+    <string name="picker_no_permission">SMS access is off, so the inbox can\'t be scanned. Add a bank by name to enter its transactions by hand.</string>
+    <string name="picker_show_numbers">Show phone numbers</string>
+    <string name="picker_display_name">Display name</string>
+    <string name="picker_manual_hint">Bank name</string>
+    <string name="picker_add_manual">Add bank by name</string>
+    <string name="picker_empty">No senders found in the inbox.</string>
+    <string name="picker_backfill_title">Import history for new banks</string>
+    <string name="picker_manual_entry">Manual entry</string>
+    <string name="picker_not_in_inbox">No messages in inbox</string>
+    <string name="picker_color_cd">Colour %1$d</string>
+    <string name="picker_scanning">Scanning inboxâ¦</string>
+    <plurals name="picker_message_count">
+        <item quantity="one">%d message</item>
+        <item quantity="other">%d messages</item>
+    </plurals>
+    <plurals name="picker_selected">
+        <item quantity="one">%d selected</item>
+        <item quantity="other">%d selected</item>
+    </plurals>
+
+    <string name="backfill_3">3 months</string>
+    <string name="backfill_6">6 months</string>
+    <string name="backfill_12">12 months</string>
+    <string name="backfill_all">All</string>
+
+    <string name="untrack_title">Stop tracking?</string>
+    <string name="untrack_body">You unticked %1$s. Keep their past transactions, or delete them from this phone?</string>
+    <string name="untrack_keep">Keep data</string>
+    <string name="untrack_delete">Delete data</string>
+
+    <!-- Overview and banks -->
+    <string name="totals_income">Income</string>
+    <string name="totals_net">Net</string>
+    <string name="overview_empty">No transactions in this month yet.</string>
+    <string name="overview_no_banks">No banks tracked yet. Add one in Settings.</string>
+    <string name="month_prev">Previous month</string>
+    <string name="month_next">Next month</string>
+
+    <!-- Settings -->
+    <string name="settings_tracked_banks">Tracked banks</string>
+    <string name="settings_tracked_banks_sub">Add or remove bank senders</string>
+    <string name="settings_privacy">Privacy</string>
+    <string name="settings_privacy_sub">What this app reads, stores and sends</string>
+    <string name="settings_region">Currency and country</string>
+    <string name="settings_version">Version %1$s</string>
+    <string name="settings_section_data">Your data</string>
+    <string name="settings_section_about">About</string>
+
+    <!-- Overview (fintech layout) -->
+    <string name="overview_spent_in">Spent in %1$s</string>
+    <string name="overview_recent">Recent activity</string>
+    <string name="overview_see_banks">All banks</string>
+    <string name="banks_manage">Manage</string>
+    <string name="bank_spent">Spent</string>
+    <string name="bank_received">Received</string>
+    <string name="day_today">Today</string>
+    <string name="day_yesterday">Yesterday</string>
+    <string name="tx_transfer_hint">Transfer?</string>
+    <string name="kind_card">Card purchase</string>
+    <string name="kind_qr">QR payment</string>
+    <string name="kind_cash">Cash withdrawal</string>
+    <string name="kind_credit">Money in</string>
+    <string name="kind_debit">Money out</string>
+    <string name="kind_manual">Manual entry</string>
+    <string name="import_running">Importing %1$s messagesâ¦ %2$d of %3$d</string>
+    <string name="import_queued">Preparing to import your messagesâ¦</string>
+    <plurals name="review_banner">
+        <item quantity="one">%d item needs your review</item>
+        <item quantity="other">%d items need your review</item>
+    </plurals>
+
+    <!-- Review queue -->
+    <string name="review_title">Needs review</string>
+    <string name="review_intro">These look like transactions, but they didn\'t match any known message format. They stay on this phone. Copy one and share it (with digits masked) to get its format supported.</string>
+    <string name="review_empty">Nothing to review.</string>
+    <string name="review_dismiss">Dismiss</string>
+    <string name="review_copy">Copy text</string>
+    <string name="review_copied">Copied</string>
+    <!-- Dashboard -->
+    <string name="dash_where">Where your money went</string>
+    <string name="dash_uncategorised">Uncategorised</string>
+    <string name="dash_essentials">Essentials</string>
+    <string name="dash_luxury">Luxury</string>
+    <string name="dash_trend">Last 6 months</string>
+    <string name="dash_see_all">See all</string>
+    <string name="dash_no_spend">No spending recorded this month.</string>
+    <string name="dash_spent_total">Spent</string>
+    <string name="dash_chart_cd">Spending by category</string>
+    <plurals name="dash_tx_count">
+        <item quantity="one">%d transaction</item>
+        <item quantity="other">%d transactions</item>
+    </plurals>
+
+    <!-- Transactions and editor -->
+    <string name="tx_title">Transactions</string>
+    <string name="tx_search">Search merchants</string>
+    <string name="tx_all_categories">All</string>
+    <string name="tx_empty">No transactions match.</string>
+    <string name="edit_category">Category</string>
+    <string name="edit_apply_all">Apply to all from %1$s</string>
+    <string name="edit_what_is_this">What is this money movement?</string>
+    <string name="edit_own">Between my own accounts</string>
+    <string name="edit_own_sub">Not counted as income or spending</string>
+    <string name="edit_person">To or from a person</string>
+    <string name="edit_other">Something else</string>
+    <string name="edit_account">Account ending %1$s</string>
+    <string name="edit_counts_as_transfer">Counted as a transfer between your accounts</string>
+
+    <!-- Review queue sections -->
+    <string name="review_transfers">Transfers to confirm</string>
+    <string name="review_transfers_sub">Tell the app which ones move money between your own accounts. The answer is remembered for that destination.</string>
+    <string name="review_uncategorised">Uncategorised merchants</string>
+    <string name="review_uncategorised_sub">Pick a category once and every transaction from that merchant follows.</string>
+    <string name="review_unread">Messages that couldn\'t be read</string>
+    <string name="review_assign">Assign</string>
+
+    <!-- Categories settings -->
+    <string name="settings_categories">Categories</string>
+    <string name="settings_categories_sub">Mark which categories count as luxury</string>
+    <string name="categories_luxury_hint">The dashboard adds up Essentials, Luxury and Savings &amp; investments separately.</string>
+    <!-- Period picker -->
+    <string name="period_title">Show</string>
+    <string name="period_change">Change period</string>
+    <string name="period_this_month">This month</string>
+    <string name="period_last_month">Last month</string>
+    <string name="period_last_3">Last 3 months</string>
+    <string name="period_last_6">Last 6 months</string>
+    <string name="period_this_year">This year</string>
+    <string name="period_all_time">All time</string>
+    <string name="period_custom">Custom range</string>
+    <string name="period_spent_total">Spent in total</string>
+    <string name="period_spent_range">Spent · %1$s</string>
+    <!-- Category management -->
+    <string name="category_new">New category</string>
+    <string name="category_edit">Edit category</string>
+    <string name="category_name">Name</string>
+    <string name="category_delete">Delete category</string>
+    <string name="category_delete_title">Delete “%1$s”?</string>
+    <string name="category_delete_body">Its transactions become uncategorised, and merchant rules that point to it are removed. This can\'t be undone.</string>
+    <string name="category_error_blank">Enter a name</string>
+    <string name="category_error_long">Use 30 characters or fewer</string>
+    <string name="category_error_duplicate">A category with this name already exists</string>
+    <string name="categories_edit_hint">Tap a category to rename it, change its colour or delete it. Built-in categories keep working after you rename them.</string>
+    <!-- Refresh -->
+    <string name="sync_checking">Checking messages…</string>
+    <string name="sync_never">Not checked yet</string>
+    <string name="sync_just_now">just now</string>
+    <string name="sync_updated">Updated %1$s</string>
+    <string name="sync_refresh">Check for new messages</string>
+    <plurals name="sync_new">
+        <item quantity="one">%d new</item>
+        <item quantity="other">%d new</item>
+    </plurals>
+    <string name="settings_background">Read messages in the background</string>
+    <string name="settings_background_on">On. New bank messages are picked up even when the app is closed.</string>
+    <string name="settings_background_off">Battery saver may delay new messages. Tap to allow.</string>
+    <string name="dash_show_breakdown">Show breakdown</string>
+    <string name="dash_hide_breakdown">Hide breakdown</string>
+    <string name="dash_uncategorised_hint">Uncategorised spending isn\'t counted in any group until you assign it a category.</string>
+    <string name="dash_move_category">Move %1$s to another group</string>
+    <string name="dash_move_to_group">Move to %1$s</string>
+    <string name="dash_edit_categories">Edit categories</string>
+    <string name="dash_groups_title">Essentials, luxury and savings</string>
+    <string name="dash_savings">Savings &amp; investments</string>
+    <string name="dash_savings_short">Savings</string>
+    <string name="category_group">Group</string>
+    <!-- Manual entry -->
+    <string name="manual_add">Add transaction</string>
+    <string name="manual_edit">Edit transaction</string>
+    <string name="manual_edit_details">Edit details</string>
+    <string name="manual_type_transfer">Transfer</string>
+    <string name="manual_amount">Amount</string>
+    <string name="manual_description">Description</string>
+    <string name="manual_description_hint">e.g. Rent, Groceries, Salary</string>
+    <string name="manual_bank">Bank</string>
+    <string name="manual_date">Date</string>
+    <string name="manual_category_auto">Automatic</string>
+    <string name="manual_notes">Note (optional)</string>
+    <string name="manual_error_amount">Enter an amount greater than zero</string>
+    <string name="manual_error_bank">Choose a bank</string>
+    <string name="manual_no_banks">Add a bank in Settings → Tracked banks first.</string>
+    <string name="manual_delete">Delete transaction</string>
+    <string name="manual_delete_title">Delete this transaction?</string>
+    <string name="manual_delete_body">It will be removed from this phone. This can\'t be undone.</string>
+</resources>
