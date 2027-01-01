@@ -17,6 +17,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
@@ -43,6 +44,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.SavedStateHandle
@@ -181,7 +183,10 @@ fun TransactionsScreen(
 // ---- Editor ----
 
 @HiltViewModel
-class EditorViewModel @Inject constructor(private val edits: EditRepository) : ViewModel() {
+class EditorViewModel @Inject constructor(
+    private val edits: EditRepository,
+    private val transactions: TransactionRepository,
+) : ViewModel() {
     val categories: StateFlow<List<CategoryEntity>> =
         edits.observeCategories().stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
@@ -189,6 +194,10 @@ class EditorViewModel @Inject constructor(private val edits: EditRepository) : V
 
     fun setCategory(id: Long, categoryId: Long, applyToMerchant: Boolean) {
         viewModelScope.launch { edits.setCategory(id, categoryId, applyToMerchant) }
+    }
+
+    fun setSafe(id: Long, safe: Boolean) {
+        viewModelScope.launch { transactions.setSafe(id, safe) }
     }
 
     fun classify(id: Long, c: TransferClass) {
@@ -275,6 +284,7 @@ fun TransactionEditorSheet(
                     Text(stringResource(R.string.manual_edit_details), modifier = Modifier.padding(start = 8.dp))
                 }
             }
+            if (r.isDebit) SafeToggle(r.isSafe) { vm.setSafe(r.id, it) }
             HorizontalDivider()
 
             // Transfer question for account movements (money moving in or out of the account).
@@ -320,6 +330,25 @@ fun TransactionEditorSheet(
             },
             onDismiss = { creating = false; vm.clearNewCategoryError() },
         )
+    }
+}
+
+/** Lets the user mark a debit safe, or unsafe again, which returns it to the Recent tab. */
+@Composable
+fun SafeToggle(safe: Boolean, onChange: (Boolean) -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().toggleable(value = safe, role = Role.Checkbox, onValueChange = onChange),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Checkbox(checked = safe, onCheckedChange = null, modifier = Modifier.padding(12.dp))
+        Column(Modifier.weight(1f)) {
+            Text(stringResource(R.string.safe_toggle), style = MaterialTheme.typography.bodyLarge)
+            Text(
+                stringResource(if (safe) R.string.safe_toggle_on else R.string.safe_toggle_off),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
     }
 }
 

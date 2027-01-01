@@ -12,9 +12,11 @@ import androidx.compose.material.icons.filled.AccountBalance
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material.icons.outlined.AccountBalance
 import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.material.icons.outlined.Shield
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.SmallFloatingActionButton
 import androidx.compose.material3.FloatingActionButtonDefaults
@@ -58,6 +60,7 @@ import com.smsledger.app.ui.banks.BankDetailViewModel
 import com.smsledger.app.ui.banks.BanksScreen
 import com.smsledger.app.ui.home.OverviewScreen
 import com.smsledger.app.ui.onboarding.OnboardingScreen
+import com.smsledger.app.ui.recent.RecentScreen
 import com.smsledger.app.ui.review.ReviewScreen
 import com.smsledger.app.ui.settings.CategoriesScreen
 import com.smsledger.app.ui.settings.PrivacyScreen
@@ -97,6 +100,7 @@ class RootViewModel @Inject constructor(
 private object Routes {
     const val OVERVIEW = "overview"
     const val BANKS = "banks"
+    const val RECENT = "recent"
     const val SETTINGS = "settings"
     const val TRACKED_BANKS = "settings/banks"
     const val PRIVACY = "settings/privacy"
@@ -118,6 +122,7 @@ private data class Tab(val route: String, @StringRes val label: Int, val icon: I
 private val tabs = listOf(
     Tab(Routes.OVERVIEW, R.string.nav_overview, Icons.Outlined.Home, Icons.Filled.Home),
     Tab(Routes.BANKS, R.string.nav_banks, Icons.Outlined.AccountBalance, Icons.Filled.AccountBalance),
+    Tab(Routes.RECENT, R.string.nav_recent, Icons.Outlined.Shield, Icons.Filled.Shield),
     Tab(Routes.SETTINGS, R.string.nav_settings, Icons.Outlined.Settings, Icons.Filled.Settings),
 )
 
@@ -230,6 +235,7 @@ private fun MainScaffold(vm: RootViewModel) {
                     onManage = { nav.navigate(Routes.TRACKED_BANKS) },
                 )
             }
+            composable(Routes.RECENT) { RecentScreen(padding, onTransaction = openEditor) }
             composable(Routes.SETTINGS) {
                 SettingsScreen(
                     contentPadding = padding,

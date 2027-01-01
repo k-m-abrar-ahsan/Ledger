@@ -30,6 +30,21 @@ class NagadParserTest {
         assertTrue(t.transferLike)
     }
 
+    @Test fun `money received from another Nagad user`() {
+        listOf("N/A", "", "rent Jan 2027").forEach { ref ->
+            val t = parsed("Money Received.\nAmount: Tk 1,500.50\nSender: 01700000123\nRef: $ref\nTxnID: 12ABCDE3\nBalance: Tk 2,062.40\n01/01/2027 18:20")
+            assertEquals(Direction.CREDIT, t.direction)
+            assertEquals(TxnKind.ACCOUNT_CREDIT, t.kind)
+            assertEquals(150_050L, t.amountMinor)
+            assertEquals("BDT", t.currency)
+            assertEquals(null, t.merchant)
+            assertEquals("0123", t.accountSuffix)
+            assertEquals(206_240L, t.balanceMinor)
+            assertEquals(LocalDateTime.of(2027, 1, 1, 18, 20).atZone(dhaka).toInstant().toEpochMilli(), t.timestamp)
+            assertTrue(t.transferLike)
+        }
+    }
+
     @Test fun `payment to merchant`() {
         val t = parsed("Payment to 'MY GP' is Successful.\nAmount: Tk 20\nTxnID: 12ABCD34\nBalance: Tk 42.00\n14/11/2026 17:17")
         assertEquals(Direction.DEBIT, t.direction)

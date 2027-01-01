@@ -84,6 +84,16 @@ class TransactionRepository @Inject constructor(
 
     fun observeNeedsReview(): Flow<List<TransactionListRow>> = dao.observeNeedsReview()
 
+    /** Debits the user has not marked safe yet. */
+    fun observeUncheckedDebits(): Flow<List<TransactionListRow>> = dao.observeUncheckedDebits()
+
+    suspend fun setSafe(id: Long, safe: Boolean) = if (safe) dao.markSafe(id) else dao.unmarkSafe(id)
+
+    /** Marks the debits in [shown] and any older ones safe, but not ones that arrived after the list was shown. */
+    suspend fun markAllSafe(shown: List<TransactionListRow>) {
+        shown.maxOfOrNull { it.id }?.let { dao.markDebitsSafeUpTo(it) }
+    }
+
     fun observeUncategorisedMerchants(): Flow<List<MerchantSpendRow>> = dao.observeUncategorisedMerchants()
 
     fun observeReviewCount(): Flow<Int> = dao.observeReviewCount()

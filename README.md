@@ -9,6 +9,8 @@ https://github.com/k-m-abrar-ahsan/Ledger/releases/download/latest/Ledger-debug.
 
 CI signs it with the same debug key as local builds (repo secret `DEBUG_KEYSTORE_BASE64`, the base64 of `~/.android/debug.keystore`), so it installs over an existing debug build without losing data.
 
+The app can update itself: Settings > App updates compares its version with the latest release. Raise `versionCode` and `versionName` in `app/build.gradle.kts` for every release, or installed apps won't see it as new.
+
 ## Status
 
 | Milestone | State |

@@ -92,6 +92,7 @@ fun SettingsScreen(
         }
         SettingsGroup(stringResource(R.string.settings_section_about)) {
             SettingsItem(Icons.Outlined.PrivacyTip, R.string.settings_privacy, stringResource(R.string.settings_privacy_sub), onPrivacy)
+            UpdateItem()
             ListItem(
                 headlineContent = { Text(stringResource(R.string.settings_version, BuildConfig.VERSION_NAME)) },
                 leadingContent = { AppLogo(24.dp) },

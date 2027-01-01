@@ -5,6 +5,7 @@
     <!-- Navigation -->
     <string name="nav_overview">Overview</string>
     <string name="nav_banks">Banks</string>
+    <string name="nav_recent">Recent</string>
     <string name="nav_settings">Settings</string>
 
     <!-- Common actions -->
@@ -22,7 +23,7 @@
     <string name="privacy_store_title">What is stored</string>
     <string name="privacy_store_body">Transactions taken from those messages, in a database on this phone. One-time codes (OTPs) and promotions are thrown away. There is no account, no cloud sync and no bank login.</string>
     <string name="privacy_send_title">What leaves the phone</string>
-    <string name="privacy_send_body">Only a cleaned-up merchant name, and only if you turn on online merchant lookup, so the merchant can be categorised. Amounts, balances, account numbers and message text never leave the device.</string>
+    <string name="privacy_send_body">Only a cleaned-up merchant name, and only if you turn on online merchant lookup, so the merchant can be categorised. Checking for updates contacts GitHub, only when you tap it, and sends nothing about you or your transactions. Amounts, balances, account numbers and message text never leave the device.</string>
     <string name="privacy_no_tracking">No ads, analytics or crash reporters. The database is excluded from Android cloud backup.</string>
 
     <!-- Permissions -->
@@ -33,7 +34,7 @@
     <string name="perm_notif_title">Notifications</string>
     <string name="perm_notif_body">For subscription renewal reminders and items that need your review.</string>
     <string name="perm_internet_title">Internet</string>
-    <string name="perm_internet_body">Used only for optional merchant lookup, which you control in Settings. Granted automatically by Android.</string>
+    <string name="perm_internet_body">Used only when you check for app updates, and for optional merchant lookup. Granted automatically by Android.</string>
     <string name="perm_allow">Allow</string>
     <string name="perm_allowed">Allowed</string>
     <string name="perm_denied_hint">Not allowed. You can change this later in Android settings.</string>
@@ -225,4 +226,29 @@
     <string name="manual_delete">Delete transaction</string>
     <string name="manual_delete_title">Delete this transaction?</string>
     <string name="manual_delete_body">It will be removed from this phone. This can\'t be undone.</string>
+    <!-- Recent tab: debits not yet marked safe -->
+    <string name="recent_intro">Money that left your accounts. Tick each one you recognise. If you don\'t recognise one, contact your bank.</string>
+    <string name="recent_empty">Nothing to check. New debits will appear here until you mark them safe.</string>
+    <string name="recent_mark_one">Mark %1$s as safe</string>
+    <string name="recent_mark_all">Mark all safe</string>
+    <string name="recent_mark_all_title">Mark all as safe?</string>
+    <plurals name="recent_mark_all_body">
+        <item quantity="one">%d debit will leave this list. Only do this if you recognise it.</item>
+        <item quantity="other">%d debits will leave this list. Only do this if you recognise them all.</item>
+    </plurals>
+    <string name="safe_note">Safe</string>
+    <string name="safe_toggle">Safe</string>
+    <string name="safe_toggle_on">You marked this as safe. Untick to move it back to Recent.</string>
+    <string name="safe_toggle_off">Not checked yet. Tick if you recognise it.</string>
+
+    <!-- App updates -->
+    <string name="update_title">App updates</string>
+    <string name="update_idle">Tap to check for a new version</string>
+    <string name="update_checking">Checking…</string>
+    <string name="update_none">You have the latest version</string>
+    <string name="update_available">Version %1$s is available. Tap to download.</string>
+    <string name="update_downloading">Downloading… %1$d%%</string>
+    <string name="update_ready">Downloaded. Tap to install. Your data is kept.</string>
+    <string name="update_check_failed">Couldn\'t check for updates. Tap to try again.</string>
+    <string name="update_download_failed">The download failed. Tap to try again.</string>
 </resources>

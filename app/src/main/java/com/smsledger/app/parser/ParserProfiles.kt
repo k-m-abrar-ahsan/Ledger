@@ -122,6 +122,7 @@ object ParserProfiles {
     /**
      * Nagad wallet (Bangladesh). Sender id "NAGAD". Lines can end with a trailing space.
      * Tk 50.00 received from other MFS Ac. 017X****123 via NPSB. \nFrom: TallyPay \nTxn ID: ... \nBalance: Tk 62.00 \n01/12/2026 10:46
+     * Money Received.\nAmount: Tk 500.00\nSender: 01XXXXXXXXX\nRef: N/A\nTxnID: ...\nBalance: Tk 62.00\n01/01/2027 18:20
      * Payment to 'MY GP' is Successful.\nAmount: Tk 20\nTxnID: ...\nBalance: Tk 62.00\n14/11/2026 17:17
      */
     val NAGAD = ParserProfile(
@@ -141,6 +142,19 @@ object ParserProfiles {
                 kind = TxnKind.ACCOUNT_CREDIT,
                 direction = Direction.CREDIT,
                 // Wallet-to-wallet over NPSB: often the user's own money moving between apps.
+                transferLike = { true },
+            ),
+            // Send money from another Nagad user. The sender is only a phone number, so no merchant is set and
+            // the full number is not kept; it may be the user's own wallet, so review asks.
+            ParserRule(
+                id = "nagad-money-received",
+                regex = Regex(
+                    """^Money Received\.?\s*Amount:\s*(?<currency>Tk)\s*$AMOUNT\s*Sender:\s*(?<account>\+?[\dXx*]+)""" +
+                        """(?:\s*Ref:[^\n]*)?$NAGAD_TAIL""",
+                    RegexOption.IGNORE_CASE,
+                ),
+                kind = TxnKind.ACCOUNT_CREDIT,
+                direction = Direction.CREDIT,
                 transferLike = { true },
             ),
             ParserRule(

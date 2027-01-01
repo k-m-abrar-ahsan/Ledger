@@ -168,7 +168,14 @@ data class TransactionListRow(
     val categoryName: String?,
     val categoryColor: Int?,
     val source: TransactionSource = TransactionSource.SMS,
-)
+    /** The user has checked this transaction and marked it safe. */
+    val isSafe: Boolean = false,
+) {
+    /** Money that left an account, including moves counted as own-account transfers. Keep in step with IS_DEBIT. */
+    val isDebit: Boolean
+        get() = type == TransactionType.EXPENSE ||
+            (type == TransactionType.TRANSFER && kind != null && kind != TxnKind.ACCOUNT_CREDIT)
+}
 
 /** Per-bank totals for one period. Refunds reduce spending instead of counting as income. */
 data class BankTotalsRow(
@@ -193,10 +200,22 @@ data class MonthSumRow(val ym: String, val incomeMinor: Long, val expenseMinor: 
 
 data class MerchantSpendRow(val merchantClean: String, val merchantRaw: String?, val count: Int, val totalMinor: Long)
 
+/** Identifies a transaction in safe_marks. Stable across SMS rebuilds, which give rows new ids. */
+private const val SAFE_KEY = "COALESCE(t.smsHash, 'manual:' || t.id)"
+
+private const val IS_SAFE = "EXISTS (SELECT 1 FROM safe_marks s WHERE s.txKey = $SAFE_KEY)"
+
+/**
+ * Transfers are included because remembered transfer answers are applied automatically by description
+ * ("EBL Account Transfer"), so an unauthorised transfer could otherwise be filed away without being seen.
+ */
+private const val IS_DEBIT = "(t.type = 'EXPENSE' OR (t.type = 'TRANSFER' AND t.kind IS NOT NULL AND t.kind <> 'ACCOUNT_CREDIT'))"
+
 private const val LIST_COLUMNS = """
     t.id, t.bankId, t.type, t.amountMinor, t.currency, t.timestamp, t.merchantClean, t.merchantRaw,
     t.kind, t.needsReview, t.isRefund, t.accountSuffix, t.notes, b.displayName AS bankName, b.colorArgb AS bankColor,
-    t.categoryId, c.name AS categoryName, c.colorArgb AS categoryColor, t.source
+    t.categoryId, c.name AS categoryName, c.colorArgb AS categoryColor, t.source,
+    $IS_SAFE AS isSafe
 """
 
 @Dao
@@ -254,6 +273,25 @@ interface TransactionDao {
         """
     )
     fun observeNeedsReview(): Flow<List<TransactionListRow>>
+
+    /** Every debit the user has not marked safe, newest first. */
+    @Query(
+        """
+        SELECT $LIST_COLUMNS FROM transactions t JOIN banks b ON b.id = t.bankId LEFT JOIN categories c ON c.id = t.categoryId
+        WHERE $IS_DEBIT AND NOT $IS_SAFE ORDER BY t.timestamp DESC, t.id DESC
+        """
+    )
+    fun observeUncheckedDebits(): Flow<List<TransactionListRow>>
+
+    @Query("INSERT OR IGNORE INTO safe_marks (txKey) SELECT $SAFE_KEY FROM transactions t WHERE t.id = :id")
+    suspend fun markSafe(id: Long)
+
+    /** Marks every debit up to [maxId]. Ids only grow, so debits that arrive later are not marked unseen. */
+    @Query("INSERT OR IGNORE INTO safe_marks (txKey) SELECT $SAFE_KEY FROM transactions t WHERE $IS_DEBIT AND t.id <= :maxId")
+    suspend fun markDebitsSafeUpTo(maxId: Long)
+
+    @Query("DELETE FROM safe_marks WHERE txKey = (SELECT $SAFE_KEY FROM transactions t WHERE t.id = :id)")
+    suspend fun unmarkSafe(id: Long)
 
     @Query(
         """

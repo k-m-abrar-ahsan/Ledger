@@ -12,8 +12,10 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- Lets the user exempt the app from battery optimisation so background SMS checks are not blocked. -->
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
-    <!-- Vendor category lookup only. -->
+    <!-- Update check when the user asks for one, and optional vendor category lookup. -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Opens Android's installer for a downloaded update; the user confirms every install. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
 
     <!-- allowBackup=false keeps the database and settings out of Android cloud backup (spec section 10). -->
     <application
@@ -47,6 +49,17 @@
                 <action android:name="android.provider.Telephony.SMS_RECEIVED" />
             </intent-filter>
         </receiver>
+
+        <!-- Passes a downloaded update to the system installer. -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.files"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
 
         <!-- WorkManager is initialised on demand with the Hilt worker factory. -->
         <provider

@@ -252,6 +252,9 @@ fun TransactionRowItem(row: TransactionListRow, showBank: Boolean, modifier: Mod
             if (row.needsReview) {
                 Text(stringResource(R.string.tx_transfer_hint), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.tertiary)
             }
+            if (row.isSafe) {
+                Text(stringResource(R.string.safe_note), style = MaterialTheme.typography.labelSmall, color = incomeColor())
+            }
         }
     }
 }

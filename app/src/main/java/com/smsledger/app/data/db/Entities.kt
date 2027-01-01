@@ -78,6 +78,16 @@ data class TransactionEntity(
     @ColumnInfo(defaultValue = "NULL") val kind: TxnKind? = null,
 )
 
+/**
+ * A transaction the user has checked and marked safe. Kept apart from [TransactionEntity] so the mark survives
+ * SMS rebuilds and manual edits, which replace transaction rows.
+ */
+@Entity(tableName = "safe_marks")
+data class SafeMarkEntity(
+    /** The transaction's smsHash, or "manual:<id>" for manual entries (see SAFE_KEY in Daos.kt). */
+    @PrimaryKey val txKey: String,
+)
+
 /** Bank SMS from a tracked sender that no parser rule matched. Kept on-device for the review queue. */
 @Entity(
     tableName = "unparsed_sms",
